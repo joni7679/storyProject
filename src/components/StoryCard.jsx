@@ -2,6 +2,31 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 const StoryCard = ({ stories }) => {
+    const HIGHLIGHT_WORDS = [
+        "hard work",
+        "consistent",
+        "practice",
+        "vocabulary",
+        "problem solving",
+        "learning",
+        "improved"
+    ];
+    const highlightText = (text) => {
+        if (!text) return "";
+
+        let result = text;
+
+        HIGHLIGHT_WORDS.forEach((word) => {
+            const regex = new RegExp(`(${word})`, "gi");
+            result = result.replace(
+                regex,
+                `<span class="bg-yellow-200 font-semibold px-1 rounded">$1</span>`
+            );
+        });
+
+        return result;
+    };
+
     return (
         <>
             <div className='grid  md:grid-cols-3  sm:grid-cols-2 grid-cols-1 gap-3.5'>
@@ -44,7 +69,12 @@ const StoryCard = ({ stories }) => {
                                 <div className="p-4 text-center">
                                     <h3 className="text-xl font-bold">{title}</h3>
 
-                                    <p className="mt-3 text-sm text-slate-500 leading-relaxed">{description}</p>
+                                    <p
+                                        className="mt-3 text-sm text-slate-500 leading-relaxed"
+                                        dangerouslySetInnerHTML={{
+                                            __html: highlightText(description)
+                                        }}
+                                    />
 
                                 </div>
                                 <div className='bg-gray-300 border-1'></div>

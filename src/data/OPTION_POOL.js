@@ -1,11 +1,10 @@
-
 export const OPTION_POOL = [
     "ARIA roles improve accessibility",
-    "Consistent practice builds strong fundamentals",
-    "Projects improve real-world understanding",
-    "Only CSS is enough",
+    "Using semantic HTML and ARIA",
+    "Consistent daily practice",
+    "Vocabulary and problem-solving",
+    "Only CSS matters",
     "Accessibility is optional",
-    "React works without state",
-    "HTML has no semantics",
-    "Practice is unnecessary"
+    "Use div everywhere",
+    "No need of labels"
 ];

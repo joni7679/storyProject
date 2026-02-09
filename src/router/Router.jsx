@@ -3,9 +3,6 @@ import Home from "../pages/Home";
 import LoginPage from "../pages/LoginPage";
 import Layout from "../components/Layout";
 import StoryDetlist from "../pages/StoryDetlist";
-
-
-
 export const router = createBrowserRouter([
     {
         path: "/",
@@ -23,7 +20,6 @@ export const router = createBrowserRouter([
                 path:"storydetlist/:id",
                 element:<StoryDetlist/>
             }
-
         ]
     },
 

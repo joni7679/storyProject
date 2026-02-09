@@ -1,30 +1,6 @@
 import { useEffect, useState } from "react";
-
-const OPTION_POOL = [
-    "ARIA roles improve accessibility",
-    "Using semantic HTML and ARIA",
-    "Consistent daily practice",
-    "Vocabulary and problem-solving",
-    "Only CSS matters",
-    "Accessibility is optional",
-    "Use div everywhere",
-    "No need of labels"
-];
-
-const story = {
-    text:
-        "After learning ARIA from freeCodeCamp, the developer improved accessibility by using semantic HTML and ARIA roles.",
-    questions: [
-        {
-            question: "What is the key takeaway from this story?",
-            correct: "ARIA roles improve accessibility"
-        },
-        {
-            question: "Which practice helped accessibility most?",
-            correct: "Using semantic HTML and ARIA"
-        }
-    ]
-};
+import { story } from "../data/stories";
+import { OPTION_POOL } from "../data/OPTION_POOL";
 
 const QuizPage = () => {
     const [qIndex, setQIndex] = useState(0);
@@ -35,7 +11,6 @@ const QuizPage = () => {
 
     useEffect(() => {
         setSelected(null);
-
         const correct = story.questions[qIndex].correct;
         const wrong = OPTION_POOL.filter((o) => o !== correct);
 
@@ -50,12 +25,12 @@ const QuizPage = () => {
     const currentQ = story.questions[qIndex];
 
     return (
-        <div style={{ maxWidth: 600, margin: "40px auto", fontFamily: "sans-serif" }}>
-            <h3>📖 Story</h3>
+        <div >
+            <h3> Story</h3>
             <p>{story.text}</p>
 
             <h4 style={{ marginTop: 20 }}>
-                ❓ Question {qIndex + 1}
+                Question {qIndex + 1}
             </h4>
 
             <p><strong>{currentQ.question}</strong></p>
@@ -90,17 +65,9 @@ const QuizPage = () => {
             })}
 
             {selected && qIndex < story.questions.length - 1 && (
-                <button
+                <button  className="px-4 py-2 bg-blue-500 text-white cursor-pointer rounded-2xl"
                     onClick={() => setQIndex(qIndex + 1)}
-                    style={{
-                        marginTop: 20,
-                        padding: "10px 20px",
-                        background: "#2563eb",
-                        color: "white",
-                        border: "none",
-                        borderRadius: 6,
-                        cursor: "pointer"
-                    }}
+                    
                 >
                     Next Question →
                 </button>
